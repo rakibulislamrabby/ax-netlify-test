@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" fill="none">
+  <!-- "axiler" text -->
+  <text x="8" y="138" font-family="'Plus Jakarta Sans','Inter',system-ui,sans-serif" font-size="108" font-weight="800" letter-spacing="-4" fill="#162056">axiler</text>
+  <!-- Cloud icon with horizontal stripes -->
+  <defs>
+    <clipPath id="cloud">
+      <path d="M340,60 C340,45 352,32 368,30 C370,18 380,10 393,10 C402,10 410,14 415,21 C419,12 429,6 441,6 C458,6 472,20 472,37 C472,38 472,39 472,40 C481,43 488,52 488,63 C488,77 477,88 463,88 L358,88 C348,88 340,75 340,63 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Stripes clipped to cloud shape -->
+  <g clip-path="url(#cloud)">
+    <rect x="330" y="8" width="168" height="9" fill="#8DD4EF" opacity="0.5"/>
+    <rect x="330" y="19" width="168" height="9" fill="#7BCAE8" opacity="0.6"/>
+    <rect x="330" y="30" width="168" height="9" fill="#6ABFE2" opacity="0.7"/>
+    <rect x="330" y="41" width="168" height="9" fill="#59B4DC" opacity="0.8"/>
+    <rect x="330" y="52" width="168" height="9" fill="#4FAEDB" opacity="0.9"/>
+    <rect x="330" y="63" width="168" height="9" fill="#48A8D8" opacity="0.95"/>
+    <rect x="330" y="74" width="168" height="9" fill="#44A4D6" opacity="1"/>
+    <rect x="330" y="85" width="168" height="9" fill="#3F9FD2" opacity="1"/>
+  </g>
+  <!-- Cloud outline -->
+  <path d="M340,60 C340,45 352,32 368,30 C370,18 380,10 393,10 C402,10 410,14 415,21 C419,12 429,6 441,6 C458,6 472,20 472,37 C472,38 472,39 472,40 C481,43 488,52 488,63 C488,77 477,88 463,88 L358,88 C348,88 340,75 340,63 Z" fill="none" stroke="#3F9FD2" stroke-width="1.5" opacity="0.3"/>
+</svg>

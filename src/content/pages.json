@@ -1,0 +1,62 @@
+{
+  "about-us.html": {
+    "title": "About Us | Axiler & Athena",
+    "description": "",
+    "layout": "main",
+    "activeLink": "about"
+  },
+  "blog.html": {
+    "title": "Blog | Athena by Axiler",
+    "description": "",
+    "layout": "main",
+    "activeLink": "blog"
+  },
+  "contact.html": {
+    "title": "Contact & Book a Demo | Athena by Axiler",
+    "description": "",
+    "layout": "main",
+    "activeLink": null
+  },
+  "detail_blog.html": {
+    "title": "How AI Is Redefining Application Security | Axiler Blog",
+    "description": "The average enterprise security team receives over 3,000 findings per month. Less than 2% are exploitable. Here's how AI changes that.",
+    "layout": "main",
+    "activeLink": "blog"
+  },
+  "feature.html": {
+    "title": "Features | Athena by Axiler",
+    "description": "Explore Athena's full feature set across all 4 AppSec layers.",
+    "layout": "main",
+    "activeLink": "feature"
+  },
+  "index.html": {
+    "title": "Athena by Axiler | AI-Native AppSec Platform",
+    "description": "Athena unifies detection across code, dependencies, runtime, and live traffic \u2014 then automatically prioritizes, routes, and verifies fixes so security teams spend time fixing, not triaging.",
+    "layout": "main",
+    "activeLink": null
+  },
+  "pricing.html": {
+    "title": "Pricing | Athena by Axiler",
+    "description": "Simple, transparent pricing for Athena. Start free, scale as your security program grows.",
+    "layout": "main",
+    "activeLink": "pricing"
+  },
+  "privacy-policy.html": {
+    "title": "Privacy Policy | Athena by Axiler",
+    "description": "Athena by Axiler \u2014 AI-Native AppSec Platform",
+    "layout": "policy",
+    "activeLink": null
+  },
+  "refund-policy.html": {
+    "title": "Refund Policy | Athena by Axiler",
+    "description": "Athena by Axiler \u2014 AI-Native AppSec Platform",
+    "layout": "policy",
+    "activeLink": null
+  },
+  "terms-condition.html": {
+    "title": "Terms and Conditions | Athena by Axiler",
+    "description": "Athena by Axiler \u2014 AI-Native AppSec Platform",
+    "layout": "policy",
+    "activeLink": null
+  }
+}

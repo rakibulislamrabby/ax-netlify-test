@@ -1,0 +1,55 @@
+/* Unified logos band — hero ↔ problem melt */
+.home-logos-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--section-bg);
+}
+
+.home-logos-band::before,
+.home-logos-band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-logos-band::before {
+  top: 0;
+  height: clamp(140px, 22vw, 260px);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(247, 250, 255, 0.72) 42%,
+    transparent 100%
+  );
+}
+
+.home-logos-band::after {
+  bottom: 0;
+  height: clamp(140px, 22vw, 260px);
+  background: linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(247, 250, 255, 0.72) 42%,
+    transparent 100%
+  );
+}
+
+.home-logos-band > section {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  border: none !important;
+}
+
+.home-logos-band .home-brands.section {
+  padding-top: clamp(72px, 10vw, 100px);
+  padding-bottom: 40px;
+}
+
+.home-logos-band .home-integrations.section {
+  padding-top: 0;
+  padding-bottom: clamp(88px, 12vw, 120px);
+}

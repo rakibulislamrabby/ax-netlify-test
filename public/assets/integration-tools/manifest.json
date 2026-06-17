@@ -1,0 +1,19 @@
+[
+  { "name": "Semgrep", "file": "semgrep.jpeg", "source": "brand-api:icon" },
+  { "name": "Snyk", "file": "snyk.svg", "source": "simpleicons" },
+  { "name": "Socket", "file": "socket.svg", "source": "brand-api:other" },
+  { "name": "SonarQube", "file": "sonarqube.svg", "source": "simpleicons:sonar" },
+  { "name": "Aikido", "file": "aikido.jpeg", "source": "brand-api:icon" },
+  { "name": "Cloudflare", "file": "cloudflare.svg", "source": "simpleicons" },
+  { "name": "Wiz", "file": "wiz.jpeg", "source": "brand-api:icon" },
+  { "name": "Corgea", "file": "corgea.png", "source": "brand-api:logo" },
+  { "name": "GitHub", "file": "github.svg", "source": "simpleicons" },
+  { "name": "GitLab", "file": "gitlab.svg", "source": "simpleicons" },
+  { "name": "AWS", "file": "aws.svg", "source": "wikimedia:Amazon_Web_Services_Logo" },
+  { "name": "GCP", "file": "gcp.svg", "source": "simpleicons:googlecloud" },
+  { "name": "Azure", "file": "azure.jpeg", "source": "brand-api:icon" },
+  { "name": "Slack", "file": "slack.svg", "source": "wikimedia:Slack_icon_2019" },
+  { "name": "Atlassian", "file": "atlassian.svg", "source": "wikimedia:Atlassian-logo" },
+  { "name": "Monday.com", "file": "monday.svg", "source": "wikimedia:Monday_logo" },
+  { "name": "Notion", "file": "notion.svg", "source": "simpleicons" }
+]

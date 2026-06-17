@@ -1,0 +1,53 @@
+/* HomeLogos — integration marquee */
+.logos {
+  padding: 48px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.logos-label {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 24px;
+}
+
+.logos-track {
+  display: flex;
+  align-items: center;
+  gap: 52px;
+  animation: home-logos-slide 28s linear infinite;
+  width: max-content;
+}
+
+.logos-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes home-logos-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.logos-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-3);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.logos-item:hover {
+  opacity: 1;
+  color: var(--text-2);
+}

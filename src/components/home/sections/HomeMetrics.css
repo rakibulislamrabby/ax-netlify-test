@@ -1,0 +1,68 @@
+/* HomeMetrics */
+.home-metrics {
+  padding-top: 72px;
+  padding-bottom: 100px;
+}
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.metric-item {
+  padding: 44px 28px;
+  text-align: center;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+}
+
+.metric-item:last-child {
+  border-right: none;
+}
+
+.metric-num {
+  font-family: var(--mono);
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 10px;
+  color: var(--navy);
+}
+
+.metric-label {
+  font-size: 14px;
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .metrics-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metric-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .metric-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .metric-item:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .metrics-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-item {
+    border-right: none;
+  }
+}

@@ -1,0 +1,141 @@
+/* HomeTestimonials */
+.home-testimonials.bg-tint {
+  background: var(--section-bg);
+}
+
+.proof-big {
+  font-size: clamp(22px, 3.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin-bottom: 32px;
+}
+
+.proof-big::before {
+  content: '"';
+  color: var(--sky);
+}
+
+.proof-big::after {
+  content: '"';
+  color: var(--sky);
+}
+
+.proof-attr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.proof-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky-dim), var(--navy-dim));
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.proof-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.proof-role {
+  font-size: 13px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+.proof-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 80px;
+}
+
+.proof-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+
+.proof-card:hover {
+  border-color: var(--sky);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.proof-stars {
+  display: flex;
+  gap: 3px;
+  color: var(--amber);
+  margin-bottom: 16px;
+}
+
+.proof-card-q {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.75;
+  margin-bottom: 0;
+}
+
+.proof-card-attr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.proof-card-av {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.proof-card-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+.proof-card-co {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+  .proof-cards {
+    grid-template-columns: 1fr;
+  }
+}

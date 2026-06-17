@@ -1,0 +1,128 @@
+/* HomeCompare */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.compare-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg);
+}
+
+.compare-panel.after {
+  background: linear-gradient(155deg, #ebf5ff, #f0f7ff);
+  border-left: 1px solid var(--border);
+}
+
+.compare-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 32px 0;
+}
+
+.compare-figure {
+  margin: 18px clamp(16px, 3vw, 24px) 0;
+  padding: clamp(16px, 3vw, 24px);
+  line-height: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.compare-panel.before .compare-figure {
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 20%, rgba(254, 202, 202, 0.35), transparent 70%),
+    linear-gradient(180deg, #fafafa 0%, #f8f4f4 55%, #f3ecec 100%);
+  border: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+.compare-panel.after .compare-figure {
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 20%, rgba(186, 230, 253, 0.55), transparent 70%),
+    linear-gradient(155deg, #f3f8ff 0%, #eaf3ff 50%, #e2eeff 100%);
+  border: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.compare-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.compare-body {
+  padding: 24px 32px 32px;
+}
+
+.compare-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.compare-head-lbl {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ci {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ci:last-child {
+  border-bottom: none;
+}
+
+.ci-text {
+  color: var(--text-2);
+}
+
+.ci-text strong {
+  color: var(--navy);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.ci-sub {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 3px;
+  font-family: var(--mono);
+}
+
+@media (max-width: 768px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-panel.after {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .compare-head,
+  .compare-body {
+    padding-inline: 24px;
+  }
+
+  .compare-body {
+    padding-bottom: 28px;
+  }
+}

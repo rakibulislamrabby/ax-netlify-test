@@ -1,0 +1,69 @@
+.about-page-hero.hero {
+  min-height: auto;
+  display: block;
+  padding: 140px 24px 80px;
+  text-align: center;
+}
+
+.about-page-hero.hero::after {
+  display: none;
+}
+
+.about-page-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.about-page-hero__inner .tag {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.about-page-hero__sub {
+  font-size: 18px;
+  color: var(--text-2);
+  max-width: 560px;
+  margin: 0 auto 36px;
+  line-height: 1.75;
+}
+
+.about-page-hero__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.about-section {
+  border-top: 1px solid var(--border);
+}
+
+.about-section__header {
+  margin-bottom: 8px;
+}
+
+.about-mission__copy .overline {
+  margin-bottom: 16px;
+}
+
+.value-icon--navy {
+  background: var(--navy-dim);
+  color: var(--navy);
+}
+
+.value-icon--green {
+  background: var(--green-dim);
+  color: var(--green);
+}
+
+.about-cta {
+  border-top: none;
+}
+
+@media (max-width: 768px) {
+  .about-page-hero.hero {
+    padding: 120px 20px 64px;
+  }
+}

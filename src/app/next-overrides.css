@@ -1,0 +1,182 @@
+/* --- Next.js overrides: enforce Axiler light theme --- */
+:root {
+  --navy: #162056;
+  --navy-2: #1e2e7a;
+  --navy-dim: rgba(22, 32, 86, 0.08);
+  --sky: #4fa8d8;
+  --sky-2: #7dc8e8;
+  --sky-dim: rgba(79, 168, 216, 0.12);
+  --sky-glow: 0 4px 24px rgba(79, 168, 216, 0.35);
+  --bg: #ffffff;
+  --bg-tint: #f4f7ff;
+  --surface: #f8faff;
+  --surface2: #eef2fa;
+  --border: #dde4f2;
+  --border-strong: #bfc9e0;
+  --text: #162056;
+  --text-2: #3b527a;
+  --text-3: #7b8eaa;
+  --text-inv: #ffffff;
+  --green: #059669;
+  --green-dim: rgba(5, 150, 105, 0.1);
+  --red: #dc2626;
+  --red-dim: rgba(220, 38, 38, 0.08);
+  --amber: #d97706;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --mono: "Geist Mono", monospace;
+  --shadow-sm: 0 1px 3px rgba(22, 32, 86, 0.07), 0 1px 2px rgba(22, 32, 86, 0.04);
+  --shadow-md: 0 4px 16px rgba(22, 32, 86, 0.09), 0 2px 6px rgba(22, 32, 86, 0.05);
+  --shadow-lg: 0 12px 40px rgba(22, 32, 86, 0.12), 0 4px 12px rgba(22, 32, 86, 0.06);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  overflow-x: hidden !important;
+  -webkit-font-smoothing: antialiased;
+  min-height: auto !important;
+  display: block !important;
+  text-align: left !important;
+  padding: 0 !important;
+}
+
+.section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--sky-dim);
+  color: var(--navy);
+}
+
+/* Transparent nav at top; white blur when scrolled */
+.nav {
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  z-index: 100 !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.nav-bg {
+  position: absolute;
+  inset: 0;
+  transition: all 0.3s;
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.nav.stuck .nav-bg {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.nav-link {
+  color: var(--text-2) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--navy) !important;
+  background: var(--navy-dim) !important;
+}
+
+.btn-outline {
+  background: transparent !important;
+  color: var(--navy) !important;
+  border: 1.5px solid var(--border-strong) !important;
+}
+
+.btn-outline:hover {
+  border-color: var(--navy) !important;
+  background: var(--navy-dim) !important;
+}
+
+.btn-navy {
+  background: var(--navy) !important;
+  color: white !important;
+}
+
+/* Policy pages: scope link color */
+.policy-wrap a {
+  color: var(--sky);
+}
+
+.policy-wrap a:hover {
+  color: var(--navy);
+}
+
+.policy-home-link {
+  font-size: 13px;
+  color: var(--text-3);
+  padding: 7px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+
+.policy-home-link:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.err-code {
+  font-family: var(--mono);
+  font-size: 100px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sky);
+  opacity: 0.25;
+  margin-bottom: 16px;
+}
+
+.err-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.err-para {
+  font-size: 16px;
+  color: var(--text-2);
+  max-width: 380px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+}
+
+.err-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.not-found-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 24px 24px;
+}

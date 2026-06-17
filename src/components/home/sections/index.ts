@@ -1,0 +1,10 @@
+export { HomeHero } from "./HomeHero";
+export { HomeLogos } from "./HomeLogos";
+export { HomeProblem } from "./HomeProblem";
+export { HomeCompare } from "./HomeCompare";
+export { HomeLayers } from "./HomeLayers";
+export { HomeHowItWorks } from "./HomeHowItWorks";
+export { HomeTestimonials } from "./HomeTestimonials";
+export { Services } from "./Services";
+export { HomeMetrics } from "./HomeMetrics";
+export { HomeCta } from "./HomeCta";

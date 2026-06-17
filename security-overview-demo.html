@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Overview — Axiler Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --card-border: rgba(15, 23, 42, 0.1);
+      --text: rgba(0, 0, 0, 0.88);
+      --muted: rgba(100, 116, 139, 0.85);
+      --radius: 8px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .header-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      display: flex; align-items: center; justify-content: center; color: #fff;
+    }
+    .header-title { font-size: 16px; font-weight: 600; }
+    .header-sub { font-size: 12px; opacity: 0.6; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 12px; font-weight: 500; padding: 2px 10px;
+      border-radius: 999px; color: #fff;
+    }
+    .tag-red { background: #ef4444; }
+    .tag-blue { background: #2f54eb; }
+    .tag-green { background: #22c55e; }
+    .tag-orange { background: #f97316; }
+    .row { display: flex; flex-wrap: wrap; margin: -6px; width: 100%; }
+    .col-12 { width: 100%; padding: 6px; }
+    .col-layer { width: 50%; padding: 6px; }
+    .col-half { width: 100%; padding: 6px; }
+    .col-lg-14 { width: 100%; padding: 6px; }
+    .col-lg-10 { width: 100%; padding: 6px; }
+    .col-xl-16 { width: 100%; padding: 6px; }
+    .col-xl-8 { width: 100%; padding: 6px; }
+    @media (min-width: 992px) {
+      .col-layer { width: 25%; }
+      .col-half { width: 50%; }
+      .col-lg-14 { width: 58.333%; }
+      .col-lg-10 { width: 41.667%; }
+    }
+    @media (min-width: 1200px) {
+      .col-xl-16 { width: 66.666%; }
+      .col-xl-8 { width: 33.333%; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 48px;
+    }
+    .card-title { font-size: 14px; font-weight: 600; }
+    .card-extra { font-size: 11px; opacity: 0.5; white-space: nowrap; }
+    .card-body { padding: 16px; flex: 1; }
+    .layer-card { text-decoration: none; color: inherit; display: block; height: 100%; }
+    .layer-card .card { transition: border-color 0.2s; }
+    .layer-card:hover .card { border-color: rgba(15, 23, 42, 0.18); }
+    .layer-top { display: flex; justify-content: space-between; gap: 12px; }
+    .layer-name { font-size: 14px; font-weight: 600; }
+    .layer-tagline { font-size: 11px; opacity: 0.55; }
+    .layer-icon {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      background: rgba(0, 0, 0, 0.04);
+    }
+    .layer-metrics {
+      margin-top: 16px; display: flex; justify-content: space-between;
+      align-items: flex-end; gap: 12px;
+    }
+    .metric-label {
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; opacity: 0.5;
+    }
+    .metric-value { font-size: 24px; font-weight: 600; tabular-nums; line-height: 1; margin-top: 4px; }
+    .metric-secondary { font-size: 14px; font-weight: 500; opacity: 0.8; tabular-nums; margin-top: 4px; }
+    .text-right { text-align: right; }
+    .chart { width: 100%; }
+    .risk-list { display: flex; flex-direction: column; gap: 20px; }
+    .risk-row-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .risk-label-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .risk-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .risk-name { font-size: 14px; font-weight: 600; }
+    .risk-metric { font-size: 11px; opacity: 0.45; truncate: ellipsis; overflow: hidden; white-space: nowrap; }
+    .risk-value { font-size: 16px; font-weight: 600; tabular-nums; flex-shrink: 0; }
+    .risk-bar-track {
+      height: 6px; border-radius: 999px; background: rgba(0,0,0,0.05); overflow: hidden; margin-top: 8px;
+    }
+    .risk-bar-fill { height: 100%; border-radius: 999px; }
+    .risk-hint { font-size: 11px; opacity: 0.4; margin-top: 6px; }
+    .posture-summary { text-align: center; font-size: 12px; opacity: 0.6; margin-top: -8px; padding: 0 4px; }
+    .coverage-row { margin-top: 12px; padding: 0 4px; }
+    .coverage-labels {
+      display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 6px;
+    }
+    .coverage-labels span:first-child { opacity: 0.55; }
+    .coverage-labels span:last-child { font-weight: 500; opacity: 0.8; tabular-nums; }
+    .coverage-track { height: 4px; border-radius: 999px; background: rgba(0,0,0,0.05); overflow: hidden; }
+    .coverage-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1, #7c3aed);
+    }
+    .factors { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.05); list-style: none; }
+    .factors li { display: flex; gap: 8px; font-size: 11px; margin-bottom: 6px; opacity: 0.7; }
+    .factors .delta { font-weight: 600; flex-shrink: 0; tabular-nums; margin-top: 1px; }
+    .dist-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .dist-chart { min-height: 200px; height: 220px; }
+    .dist-legend { display: flex; flex-direction: column; gap: 6px; }
+    .dist-legend-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px;
+    }
+    .dist-legend-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .dist-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .dist-legend-label { opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dist-legend-val { font-weight: 600; tabular-nums; }
+    .footer-note {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 12px; opacity: 0.5; padding-top: 4px;
+    }
+    .demo-banner {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+      padding: 10px 14px; font-size: 12px; color: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="app"></div>
+
+  <script>
+    const GRADE_COLOR = {
+      Critical: "#ef4444", Poor: "#f97316", Fair: "#eab308",
+      Good: "#22c55e", Strong: "#10b981",
+    };
+    const POSTURE_ZONE_COLORS = [
+      [0.3, "#ef4444"], [0.5, "#f97316"], [0.7, "#eab308"],
+      [0.85, "#22c55e"], [1, "#10b981"],
+    ];
+    const AXIS_COLOR = "rgba(100,116,139,0.85)";
+    const SPLIT_COLOR = "rgba(120,120,120,0.12)";
+
+    const DATA = {
+      priorityKpis: { criticalCount: 182, totalExposure: 8346, openIncidents: 92 },
+      layers: [
+        {
+          key: "waf", label: "WAF", tagline: "Runtime protection", color: "#ef4444",
+          gradient: ["#ef4444", "#dc2626"],
+          primary: { label: "Blocked", value: 5674 },
+          secondary: { label: "Open incidents", value: 92 },
+        },
+        {
+          key: "sast", label: "SAST", tagline: "Code & supply chain", color: "#6366f1",
+          gradient: ["#6366f1", "#4f46e5"],
+          primary: { label: "Findings", value: 8346 },
+          secondary: { label: "Critical + High", value: 1967 },
+        },
+        {
+          key: "dast", label: "DAST", tagline: "Live app testing", color: "#8b5cf6",
+          gradient: ["#8b5cf6", "#7c3aed"],
+          primary: { label: "Reports", value: 0 },
+          secondary: { label: "Hosts", value: 0 },
+        },
+        {
+          key: "apiSecurity", label: "API Security", tagline: "Discovery & testing", color: "#0ea5e9",
+          gradient: ["#0ea5e9", "#0284c7"],
+          primary: { label: "Endpoints", value: 31 },
+          secondary: { label: "Sensitive params", value: 1384 },
+        },
+      ],
+      polarStackChart: {
+        categories: ["WAF", "SAST", "DAST", "API Security"],
+        series: [
+          { name: "Critical", color: "#ef4444", data: [92, 412, 0, 1384] },
+          { name: "High", color: "#f97316", data: [0, 1555, 0, 28] },
+          { name: "Medium", color: "#eab308", data: [11470, 2890, 0, 3] },
+          { name: "Low", color: "#22c55e", data: [0, 3489, 0, 31] },
+        ],
+      },
+      securityPosture: {
+        score: 67,
+        grade: "Fair",
+        summary: "Combined view of activity and risk across your security layers.",
+        coveragePercent: 75,
+        factors: [
+          { name: "Attack prevention", delta: 12, detail: "5,674 attacks blocked" },
+          { name: "SAST priority findings", delta: -25, detail: "1,967 critical/high in code" },
+          { name: "API data exposure", delta: -20, detail: "1,384 sensitive params across APIs" },
+        ],
+      },
+      layerRiskMetrics: [
+        {
+          key: "waf", label: "WAF", color: "#ef4444", gradient: ["#ef4444", "#dc2626"],
+          metric: "Open incidents", value: 92, hint: "240 logs awaiting review",
+        },
+        {
+          key: "sast", label: "SAST", color: "#6366f1", gradient: ["#6366f1", "#4f46e5"],
+          metric: "Critical + high", value: 1967, hint: "80 scans · 8,346 total",
+        },
+        {
+          key: "dast", label: "DAST", color: "#8b5cf6", gradient: ["#8b5cf6", "#7c3aed"],
+          metric: "Critical vulns", value: 0, hint: "CVSS avg 0.0 · 0 hosts",
+        },
+        {
+          key: "apiSecurity", label: "API Security", color: "#0ea5e9", gradient: ["#0ea5e9", "#0284c7"],
+          metric: "Sensitive params", value: 1384, hint: "31 endpoints · 28 collections",
+        },
+      ],
+      layerHistoryChart: {
+        labels: ["Jun 3", "Jun 4", "Jun 5", "Jun 6", "Jun 7", "Jun 8", "Jun 9", "Jun 10", "Jun 11", "Jun 12", "Jun 13", "Jun 14", "Jun 15", "Jun 16"],
+        series: [
+          {
+            name: "WAF", color: "#ef4444",
+            gradientFrom: "rgba(239, 68, 68, 0.55)", gradientTo: "rgba(239, 68, 68, 0.05)",
+            data: [420, 510, 480, 620, 890, 760, 680, 920, 1100, 980, 1050, 1240, 1180, 1320],
+          },
+          {
+            name: "SAST", color: "#6366f1",
+            gradientFrom: "rgba(99, 102, 241, 0.55)", gradientTo: "rgba(99, 102, 241, 0.05)",
+            data: [180, 220, 260, 310, 290, 340, 380, 420, 460, 510, 490, 530, 580, 620],
+          },
+          {
+            name: "DAST", color: "#8b5cf6",
+            gradientFrom: "rgba(139, 92, 246, 0.55)", gradientTo: "rgba(139, 92, 246, 0.05)",
+            data: [0, 0, 0, 12, 8, 0, 0, 24, 18, 0, 0, 6, 0, 0],
+          },
+          {
+            name: "API Security", color: "#0ea5e9",
+            gradientFrom: "rgba(14, 165, 233, 0.55)", gradientTo: "rgba(14, 165, 233, 0.05)",
+            data: [45, 52, 48, 60, 72, 68, 75, 82, 90, 88, 95, 102, 110, 118],
+          },
+        ],
+      },
+      sast: {
+        moduleFindingsChart: [
+          { label: "Code Review", value: 4120, color: "#6366f1" },
+          { label: "Secrets", value: 890, color: "#8b5cf6" },
+          { label: "Package Vulns", value: 2340, color: "#0ea5e9" },
+          { label: "IaC", value: 996, color: "#22c55e" },
+        ],
+        kpis: { totalScans: 80 },
+      },
+      dast: {
+        severityChart: [
+          { label: "Critical", value: 12, color: "#ef4444" },
+          { label: "High", value: 34, color: "#f97316" },
+          { label: "Medium", value: 56, color: "#eab308" },
+          { label: "Low", value: 28, color: "#22c55e" },
+          { label: "Info", value: 8, color: "#0ea5e9" },
+        ],
+        kpis: { critical: 12 },
+        hostCount: 4,
+      },
+    };
+
+    const ICONS = {
+      sparkles: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>',
+      shield: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>',
+      code: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      bug: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>',
+      network: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>',
+      shieldAlert: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
+    };
+
+    const LAYER_ICON = { waf: ICONS.shield, sast: ICONS.code, dast: ICONS.bug, apiSecurity: ICONS.network };
+
+    function card(title, extra, bodyHtml) {
+      return `<div class="card"><div class="card-head"><span class="card-title">${title}</span><span class="card-extra">${extra || ""}</span></div><div class="card-body">${bodyHtml}</div></div>`;
+    }
+
+    function renderLayerCards() {
+      return DATA.layers.map((l) => `
+        <div class="col-layer">
+          <a class="layer-card" href="#">
+            <div class="card">
+              <div class="card-body">
+                <div class="layer-top">
+                  <div>
+                    <div class="layer-name">${l.label}</div>
+                    <div class="layer-tagline">${l.tagline}</div>
+                  </div>
+                  <div class="layer-icon" style="color:${l.color}">${LAYER_ICON[l.key]}</div>
+                </div>
+                <div class="layer-metrics">
+                  <div>
+                    <div class="metric-label">${l.primary.label}</div>
+                    <div class="metric-value">${l.primary.value.toLocaleString()}</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="metric-label" style="text-transform:none;font-weight:400">${l.secondary.label}</div>
+                    <div class="metric-secondary">${l.secondary.value.toLocaleString()}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      `).join("");
+    }
+
+    function renderRiskList() {
+      const max = Math.max(...DATA.layerRiskMetrics.map((m) => m.value), 1);
+      return DATA.layerRiskMetrics.map((m) => {
+        const pct = m.value === 0 ? 0 : Math.max((m.value / max) * 100, 3);
+        return `
+          <div>
+            <div class="risk-row-head">
+              <div class="risk-label-group">
+                <span class="risk-dot" style="background:${m.color}"></span>
+                <span class="risk-name">${m.label}</span>
+                <span class="risk-metric">${m.metric}</span>
+              </div>
+              <span class="risk-value" style="color:${m.value > 0 ? m.color : "inherit"}">${m.value.toLocaleString()}</span>
+            </div>
+            <div class="risk-bar-track">
+              <div class="risk-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${m.gradient[0]},${m.gradient[1]})"></div>
+            </div>
+            <p class="risk-hint">${m.hint}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDistLegend(items) {
+      return items.map((d) => `
+        <div class="dist-legend-item">
+          <div class="dist-legend-left">
+            <span class="dist-legend-dot" style="background:${d.color}"></span>
+            <span class="dist-legend-label">${d.label}</span>
+          </div>
+          <span class="dist-legend-val">${d.value}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderPostureExtra() {
+      const g = DATA.securityPosture.grade;
+      const cls = g === "Critical" || g === "Poor" ? "tag-red" : "tag-green";
+      return `<span class="tag ${cls}">${g}</span>`;
+    }
+
+    function renderPostureFactors() {
+      return DATA.securityPosture.factors.map((f) => `
+        <li>
+          <span class="delta" style="color:${f.delta >= 0 ? "#22c55e" : "#ef4444"}">${f.delta >= 0 ? "+" : ""}${Math.round(f.delta)}</span>
+          <span><strong>${f.name}</strong> — ${f.detail}</span>
+        </li>
+      `).join("");
+    }
+
+    document.getElementById("app").innerHTML = `
+      <div class="demo-banner">Standalone demo — dummy data only. Mirrors the Security Overview page at <strong>/</strong>.</div>
+
+      <div class="header-row">
+        <div class="header-left">
+          <div class="header-icon">${ICONS.sparkles}</div>
+          <div>
+            <div class="header-title">Security Overview</div>
+            <div class="header-sub">Platform-wide security at a glance</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag tag-red">${DATA.priorityKpis.criticalCount} critical</span>
+          <span class="tag tag-blue">${DATA.priorityKpis.totalExposure} findings</span>
+        </div>
+      </div>
+
+      <div class="row">${renderLayerCards()}</div>
+
+      <div class="row">
+        <div class="col-12 col-lg-14">
+          ${card("Security Layer", "WAF · SAST · DAST · API Security", '<div id="chart-polar" class="chart" style="height:400px"></div>')}
+        </div>
+        <div class="col-12 col-lg-10">
+          ${card("Security Posture", renderPostureExtra(), `
+            <div id="chart-posture" class="chart" style="height:280px"></div>
+            <p class="posture-summary">${DATA.securityPosture.summary}</p>
+            <div class="coverage-row">
+              <div class="coverage-labels">
+                <span>Layer coverage</span>
+                <span>${Math.round(DATA.securityPosture.coveragePercent / 100 * 4)}/4 layers · ${DATA.securityPosture.coveragePercent}%</span>
+              </div>
+              <div class="coverage-track">
+                <div class="coverage-fill" style="width:${DATA.securityPosture.coveragePercent}%"></div>
+              </div>
+            </div>
+            <ul class="factors">${renderPostureFactors()}</ul>
+          `)}
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-xl-16">
+          ${card("Open Risk by Layer", "Actionable signals — not volume totals", `<div class="risk-list">${renderRiskList()}</div>`)}
+        </div>
+        <div class="col-12 col-xl-8">
+          ${card("Layer History", "Stacked activity over time", '<div id="chart-history" class="chart" style="height:380px"></div>')}
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-half">
+          ${card("SAST by Module", "", `
+            <div class="dist-wrap">
+              <div id="chart-sast-pie" class="dist-chart"></div>
+              <div class="dist-legend">${renderDistLegend(DATA.sast.moduleFindingsChart)}</div>
+            </div>
+          `)}
+        </div>
+        <div class="col-half">
+          ${card("DAST Severity", `<span class="tag tag-red">${DATA.dast.kpis.critical} critical</span>`, `
+            <div class="dist-wrap">
+              <div id="chart-dast-donut" class="dist-chart"></div>
+              <div class="dist-legend">${renderDistLegend(DATA.dast.severityChart)}</div>
+            </div>
+          `)}
+        </div>
+      </div>
+
+      <div class="footer-note">
+        ${ICONS.shieldAlert}
+        <span>${DATA.priorityKpis.openIncidents} open WAF incidents · ${DATA.sast.kpis.totalScans} SAST scans · ${DATA.dast.hostCount} DAST hosts</span>
+      </div>
+    `;
+
+    function computeAxisMax(maxStack) {
+      if (maxStack <= 0) return 10;
+      return Math.ceil(maxStack * 1.02);
+    }
+
+    function formatAxisValue(value) {
+      if (value === 0) return "0";
+      if (value >= 10000) return (value / 1000).toFixed(1) + "k";
+      if (value >= 1000) return (value / 1000).toFixed(value % 1000 === 0 ? 0 : 1) + "k";
+      return String(Math.round(value));
+    }
+
+    function initPolarChart() {
+      const data = DATA.polarStackChart;
+      const maxStack = data.categories.reduce((max, _, i) => {
+        const total = data.series.reduce((s, ser) => s + (ser.data[i] || 0), 0);
+        return Math.max(max, total);
+      }, 0);
+      const axisMax = computeAxisMax(maxStack);
+      const chart = echarts.init(document.getElementById("chart-polar"));
+      chart.setOption({
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        legend: {
+          bottom: 4, left: "center", itemWidth: 10, itemHeight: 10, itemGap: 16,
+          textStyle: { color: AXIS_COLOR, fontSize: 11 },
+          data: data.series.map((s) => s.name),
+        },
+        polar: { center: ["50%", "48%"], radius: ["10%", "68%"] },
+        angleAxis: {
+          type: "category", data: data.categories, z: 10, startAngle: 90,
+          axisLine: { lineStyle: { color: AXIS_COLOR } },
+          axisLabel: { color: AXIS_COLOR, fontSize: 12, fontWeight: 600, margin: 14 },
+        },
+        radiusAxis: {
+          min: 0, max: axisMax, splitNumber: 4, axisLine: { show: false },
+          axisLabel: {
+            color: AXIS_COLOR, fontSize: 10, hideOverlap: true,
+            showMinLabel: false, showMaxLabel: false, margin: -6,
+            formatter: formatAxisValue,
+          },
+          axisTick: { show: false },
+          splitLine: { lineStyle: { color: SPLIT_COLOR } },
+        },
+        series: data.series.map((s) => ({
+          type: "bar", data: s.data, coordinateSystem: "polar", name: s.name,
+          stack: "security-stack", emphasis: { focus: "series" }, barWidth: "72%",
+          itemStyle: { color: s.color, borderRadius: 2 },
+        })),
+      });
+      return chart;
+    }
+
+    function initPostureChart() {
+      const p = DATA.securityPosture;
+      const accent = GRADE_COLOR[p.grade];
+      const chart = echarts.init(document.getElementById("chart-posture"));
+      chart.setOption({
+        animationDuration: 1000,
+        series: [{
+          type: "gauge", min: 0, max: 100, startAngle: 210, endAngle: -30,
+          center: ["50%", "58%"], radius: "90%", splitNumber: 4,
+          pointer: {
+            show: true, length: "58%", width: 4,
+            itemStyle: { color: accent, shadowBlur: 6, shadowColor: "rgba(0,0,0,0.2)" },
+          },
+          anchor: {
+            show: true, size: 10,
+            itemStyle: { color: accent, borderWidth: 2, borderColor: "rgba(255,255,255,0.9)" },
+          },
+          progress: { show: false },
+          axisLine: { roundCap: true, lineStyle: { width: 12, color: POSTURE_ZONE_COLORS } },
+          axisTick: { distance: -14, length: 4, lineStyle: { color: "rgba(148,163,184,0.55)", width: 1 } },
+          splitLine: { distance: -16, length: 10, lineStyle: { color: "rgba(148,163,184,0.55)", width: 1.5 } },
+          axisLabel: {
+            distance: 20, color: "rgba(100,116,139,0.65)", fontSize: 10,
+            formatter: (v) => (v % 25 === 0 ? String(v) : ""),
+          },
+          title: { offsetCenter: [0, "76%"], fontSize: 12, fontWeight: 700, color: accent },
+          detail: {
+            valueAnimation: true, offsetCenter: [0, "28%"],
+            formatter: () => `{score|${p.score}}\n{suffix|/ 100}`,
+            rich: {
+              score: { fontSize: 36, fontWeight: 800, color: "rgba(15,23,42,0.88)", lineHeight: 40 },
+              suffix: { fontSize: 12, fontWeight: 500, color: "rgba(100,116,139,0.65)", lineHeight: 18 },
+            },
+          },
+          data: [{ value: p.score, name: p.grade }],
+        }],
+      });
+      return chart;
+    }
+
+    function initHistoryChart() {
+      const data = DATA.layerHistoryChart;
+      const chart = echarts.init(document.getElementById("chart-history"));
+      chart.setOption({
+        tooltip: { trigger: "axis", axisPointer: { type: "cross", label: { backgroundColor: "#6a7985" } } },
+        legend: {
+          bottom: 0, left: "center", itemWidth: 10, itemHeight: 10,
+          textStyle: { color: AXIS_COLOR, fontSize: 11 },
+          data: data.series.map((s) => s.name),
+        },
+        grid: { left: 8, right: 8, top: 24, bottom: 40, containLabel: true },
+        xAxis: {
+          type: "category", boundaryGap: false, data: data.labels,
+          axisLine: { lineStyle: { color: AXIS_COLOR } },
+          axisTick: { show: false },
+          axisLabel: { color: AXIS_COLOR, fontSize: 10 },
+        },
+        yAxis: {
+          type: "value",
+          splitLine: { lineStyle: { color: SPLIT_COLOR } },
+          axisLabel: { color: AXIS_COLOR, fontSize: 10 },
+        },
+        series: data.series.map((s) => ({
+          name: s.name, type: "line", stack: "layer-history", smooth: true,
+          lineStyle: { width: 0 }, showSymbol: false, emphasis: { focus: "series" },
+          itemStyle: { color: s.color },
+          areaStyle: {
+            opacity: 0.85,
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: s.gradientFrom },
+              { offset: 1, color: s.gradientTo },
+            ]),
+          },
+          data: s.data,
+        })),
+      });
+      return chart;
+    }
+
+    function initPieChart(elId, items, donut) {
+      const total = items.reduce((a, d) => a + d.value, 0);
+      const chart = echarts.init(document.getElementById(elId));
+      const option = {
+        tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
+        series: [{
+          type: "pie",
+          radius: donut ? ["62%", "86%"] : "78%",
+          center: ["50%", "50%"],
+          avoidLabelOverlap: true,
+          padAngle: 2,
+          itemStyle: { borderRadius: 6 },
+          label: { show: false },
+          labelLine: { show: false },
+          data: items.map((d) => ({ name: d.label, value: d.value, itemStyle: { color: d.color } })),
+        }],
+      };
+      if (donut) {
+        option.title = {
+          text: String(total), subtext: "Total", left: "center", top: "center", itemGap: 2,
+          textStyle: { fontSize: 26, fontWeight: 700, color: "rgba(0,0,0,0.88)" },
+          subtextStyle: { fontSize: 11, color: "rgba(120,120,120,0.8)" },
+        };
+      }
+      chart.setOption(option);
+      return chart;
+    }
+
+    const charts = [
+      initPolarChart(),
+      initPostureChart(),
+      initHistoryChart(),
+      initPieChart("chart-sast-pie", DATA.sast.moduleFindingsChart, false),
+      initPieChart("chart-dast-donut", DATA.dast.severityChart, true),
+    ];
+
+    window.addEventListener("resize", () => charts.forEach((c) => c.resize()));
+  </script>
+</body>
+</html>
