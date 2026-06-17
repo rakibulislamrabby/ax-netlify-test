@@ -1,8 +1,4 @@
-/* HomeLayers — platform cards + AI core block */
-.home-layers.bg-tint {
-  background: var(--section-bg);
-}
-
+/* HomeLayers — inherits global .bg-tint grid */
 .layers-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

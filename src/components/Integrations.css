@@ -73,8 +73,8 @@
   left: 0;
   background: linear-gradient(
     to right,
-    rgba(247, 250, 255, 1) 0%,
-    rgba(247, 250, 255, 0.85) 60%,
+    rgba(248, 250, 255, 1) 0%,
+    rgba(248, 250, 255, 0.75) 60%,
     transparent 100%
   );
 }
@@ -83,8 +83,8 @@
   right: 0;
   background: linear-gradient(
     to left,
-    rgba(247, 250, 255, 1) 0%,
-    rgba(247, 250, 255, 0.85) 60%,
+    rgba(248, 250, 255, 1) 0%,
+    rgba(248, 250, 255, 0.75) 60%,
     transparent 100%
   );
 }

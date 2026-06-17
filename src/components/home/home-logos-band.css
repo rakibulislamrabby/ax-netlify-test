@@ -1,38 +1,27 @@
-/* Unified logos band — hero ↔ problem melt */
+/* Logos band — melted gradient bridge */
 .home-logos-band {
   position: relative;
-  overflow: hidden;
-  background: var(--section-bg);
+  z-index: 1;
+  background: transparent;
 }
 
-.home-logos-band::before,
-.home-logos-band::after {
+.home-logos-band::before {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  pointer-events: none;
+  top: clamp(-120px, -11vw, -80px);
+  bottom: clamp(-96px, -9vw, -64px);
   z-index: 0;
-}
-
-.home-logos-band::before {
-  top: 0;
-  height: clamp(140px, 22vw, 260px);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(247, 250, 255, 0.72) 42%,
-    transparent 100%
-  );
-}
-
-.home-logos-band::after {
-  bottom: 0;
-  height: clamp(140px, 22vw, 260px);
-  background: linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(247, 250, 255, 0.72) 42%,
+  background: var(--section-bg);
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 12%,
+    black 24%,
+    black 76%,
+    rgba(0, 0, 0, 0.4) 88%,
     transparent 100%
   );
 }

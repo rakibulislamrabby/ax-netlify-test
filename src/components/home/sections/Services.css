@@ -1,8 +1,4 @@
-/* Services — industry tabs + cards */
-.home-services.bg-tint {
-  background: var(--section-bg);
-}
-
+/* Services — inherits global .bg-tint grid */
 .services-wrap {
   opacity: 0;
   transform: translateY(24px);

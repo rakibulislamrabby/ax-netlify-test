@@ -46,12 +46,8 @@
       --shadow-lg:   0 12px 40px rgba(22,32,86,0.12), 0 4px 12px rgba(22,32,86,0.06);
 
       /* Canvas & section backgrounds */
-      --bg-canvas:   linear-gradient(180deg, #ffffff 0%, #f7faff 45%, #eef3fb 100%);
-      --bg-dot:      radial-gradient(rgba(22, 32, 86, 0.07) 0.55px, transparent 0.55px);
-      --bg-dot-size: 22px 22px;
-      --section-bg:  linear-gradient(180deg, rgba(247, 250, 255, 0.92) 0%, rgba(238, 243, 251, 0.96) 100%);
-      --texture-light: radial-gradient(rgba(255, 255, 255, 0.22) 0.5px, transparent 0.5px);
-      --texture-light-size: 14px 14px;
+      --bg-canvas:   linear-gradient(180deg, #ffffff 0%, #f7faff 50%, #eef3fb 100%);
+      --section-bg:  linear-gradient(180deg, rgba(248, 250, 255, 0.92) 0%, rgba(240, 244, 251, 0.92) 100%);
     }
 
     html { scroll-behavior: auto; }
@@ -576,7 +572,7 @@
 
     /* ── HERO ──────────────────────────────────── */
     .hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 100px 24px 60px; position: relative; overflow: hidden; }
-    .hero::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: clamp(100px, 16vw, 200px); background: linear-gradient(180deg, transparent 0%, var(--bg-tint) 100%); pointer-events: none; z-index: 0; }
+    .hero::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: clamp(120px, 18vw, 220px); background: linear-gradient(180deg, transparent 0%, rgba(247, 250, 255, 0.4) 55%, rgba(240, 244, 251, 0.75) 100%); pointer-events: none; z-index: 0; }
     .hero .fade { opacity: 1; }
     .hero-glow { position: absolute; top: -80px; left: 50%; transform: translateX(-50%); width: 800px; height: 600px; background: radial-gradient(ellipse at 50% 20%, rgba(79,168,216,0.14) 0%, rgba(22,32,86,0.06) 40%, transparent 70%); pointer-events: none; }
     .hero-content { text-align: center; max-width: 860px; position: relative; z-index: 1; }
@@ -1450,12 +1446,8 @@
   --shadow-sm: 0 1px 3px rgba(22, 32, 86, 0.07), 0 1px 2px rgba(22, 32, 86, 0.04);
   --shadow-md: 0 4px 16px rgba(22, 32, 86, 0.09), 0 2px 6px rgba(22, 32, 86, 0.05);
   --shadow-lg: 0 12px 40px rgba(22, 32, 86, 0.12), 0 4px 12px rgba(22, 32, 86, 0.06);
-  --bg-canvas: linear-gradient(180deg, #ffffff 0%, #f7faff 45%, #eef3fb 100%);
-  --bg-dot: radial-gradient(rgba(22, 32, 86, 0.07) 0.55px, transparent 0.55px);
-  --bg-dot-size: 22px 22px;
-  --section-bg: linear-gradient(180deg, rgba(247, 250, 255, 0.92) 0%, rgba(238, 243, 251, 0.96) 100%);
-  --texture-light: radial-gradient(rgba(255, 255, 255, 0.22) 0.5px, transparent 0.5px);
-  --texture-light-size: 14px 14px;
+  --bg-canvas: linear-gradient(180deg, #ffffff 0%, #f7faff 50%, #eef3fb 100%);
+  --section-bg: linear-gradient(180deg, rgba(248, 250, 255, 0.92) 0%, rgba(240, 244, 251, 0.92) 100%);
 }
 
 html {
@@ -1604,17 +1596,76 @@ a {
   padding: 100px 24px 24px;
 }
 
-/* Unified section surfaces — no stripe grids */
+/* Section backgrounds — melted edges via overlapping gradient layers */
+.section {
+  position: relative;
+  z-index: 1;
+}
+
+.section > .section-inner {
+  position: relative;
+  z-index: 1;
+}
+
 .bg-tint {
-  background: var(--section-bg) !important;
-  background-image: none !important;
+  background: transparent !important;
+}
+
+.bg-tint::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(-96px, -9vw, -64px);
+  bottom: clamp(-96px, -9vw, -64px);
+  z-index: 0;
+  background: var(--section-bg);
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 10%,
+    black 22%,
+    black 78%,
+    rgba(0, 0, 0, 0.35) 90%,
+    transparent 100%
+  );
 }
 
 .section:not(.bg-tint):not(.no-grid) {
   background: transparent;
 }
 
-.texture-light {
-  background-image: var(--texture-light);
-  background-size: var(--texture-light-size);
+.integrations-section,
+.faq-section {
+  position: relative;
+  background: transparent !important;
+}
+
+.integrations-section::before,
+.faq-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(-96px, -9vw, -64px);
+  bottom: clamp(-96px, -9vw, -64px);
+  z-index: 0;
+  background: var(--section-bg);
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 10%,
+    black 22%,
+    black 78%,
+    rgba(0, 0, 0, 0.35) 90%,
+    transparent 100%
+  );
+}
+
+.integrations-section > *,
+.faq-section > * {
+  position: relative;
+  z-index: 1;
 }
